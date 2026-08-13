@@ -63,6 +63,71 @@ static void pulp_stop_processing(const struct clap_plugin *plugin) {
 static void pulp_reset(const struct clap_plugin *plugin) {
 }
 
+#include <clap/ext/params.h>
+#include <skred/skode.h>
+
+// --- Parameters Extension ---
+
+static uint32_t pulp_params_count(const clap_plugin_t *plugin) {
+    return 1; // Just one test parameter for now
+}
+
+static bool pulp_params_get_info(const clap_plugin_t *plugin, uint32_t param_index, clap_param_info_t *param_info) {
+    if (param_index == 0) {
+        param_info->id = SKODE_OP_FILTER_FREQ;
+        param_info->flags = CLAP_PARAM_IS_AUTOMATABLE | CLAP_PARAM_IS_MODULATABLE;
+        param_info->cookie = NULL;
+        strncpy(param_info->name, "Filter Cutoff", sizeof(param_info->name));
+        strncpy(param_info->module, "Filter", sizeof(param_info->module));
+        param_info->min_value = 0.0;
+        param_info->max_value = 1.0;
+        param_info->default_value = 0.5;
+        return true;
+    }
+    return false;
+}
+
+static bool pulp_params_get_value(const clap_plugin_t *plugin, clap_id param_id, double *value) {
+    if (param_id == SKODE_OP_FILTER_FREQ) {
+        *value = 0.5; // We'd ideally pull this from synth state, but fixed for prototype
+        return true;
+    }
+    return false;
+}
+
+static bool pulp_params_value_to_text(const clap_plugin_t *plugin, clap_id param_id, double value, char *display, uint32_t size) {
+    snprintf(display, size, "%.2f", value);
+    return true;
+}
+
+static bool pulp_params_text_to_value(const clap_plugin_t *plugin, clap_id param_id, const char *display, double *value) {
+    *value = atof(display);
+    return true;
+}
+
+static void pulp_params_flush(const clap_plugin_t *plugin, const clap_input_events_t *in, const clap_output_events_t *out) {
+    // Process parameter changes when audio is not running
+}
+
+static const clap_plugin_params_t s_pulp_params = {
+    .count = pulp_params_count,
+    .get_info = pulp_params_get_info,
+    .get_value = pulp_params_get_value,
+    .value_to_text = pulp_params_value_to_text,
+    .text_to_value = pulp_params_text_to_value,
+    .flush = pulp_params_flush
+};
+
+static const void* pulp_get_extension(const struct clap_plugin *plugin, const char *id) {
+    if (strcmp(id, CLAP_EXT_PARAMS) == 0) {
+        return &s_pulp_params;
+    }
+    return NULL;
+}
+
+static void pulp_on_main_thread(const struct clap_plugin *plugin) {
+}
+
 static clap_process_status pulp_process(const struct clap_plugin *plugin,
                                         const clap_process_t *process) {
     pulp_plugin_t *self = (pulp_plugin_t*)plugin->plugin_data;
@@ -78,6 +143,13 @@ static clap_process_status pulp_process(const struct clap_plugin *plugin,
             } else if (ev->type == CLAP_EVENT_NOTE_OFF) {
                 const clap_event_note_t *note = (const clap_event_note_t*)ev;
                 skred_poly_release(0, note->key, note->velocity);
+            } else if (ev->type == CLAP_EVENT_PARAM_VALUE) {
+                const clap_event_param_value_t *param = (const clap_event_param_value_t*)ev;
+                
+                // --- THE FAST PATH ---
+                // param->param_id is exactly our skode_opcode_t!
+                double args[1] = { param->value };
+                skred_execute_opcode(-1, param->param_id, 1, args); // -1 voice applies to currently active voice, or we can iterate
             }
         }
     }
@@ -90,13 +162,6 @@ static clap_process_status pulp_process(const struct clap_plugin *plugin,
     }
     
     return CLAP_PROCESS_CONTINUE;
-}
-
-static const void* pulp_get_extension(const struct clap_plugin *plugin, const char *id) {
-    return NULL;
-}
-
-static void pulp_on_main_thread(const struct clap_plugin *plugin) {
 }
 
 static const clap_plugin_t* pulp_create_plugin(const clap_plugin_factory_t *factory,
