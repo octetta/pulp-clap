@@ -246,6 +246,7 @@ int main(int argc, char **argv) {
             }
             
             if (note != -1) {
+                printf("\r[DEBUG] Sending NOTE ON: %d\n", note);
                 g_pending_event.note_on.header.size = sizeof(clap_event_note_t);
                 g_pending_event.note_on.header.time = 0;
                 g_pending_event.note_on.header.space_id = CLAP_CORE_EVENT_SPACE_ID;
@@ -257,16 +258,14 @@ int main(int argc, char **argv) {
                 g_pending_event.note_on.velocity = 1.0;
                 g_pending_event.pending = true;
             } else if (c == 'z') {
+                printf("\r[DEBUG] Sending NOTE OFF (panic)\n");
                 g_pending_event.note_on.header.size = sizeof(clap_event_note_t);
                 g_pending_event.note_on.header.time = 0;
                 g_pending_event.note_on.header.space_id = CLAP_CORE_EVENT_SPACE_ID;
                 g_pending_event.note_on.header.type = CLAP_EVENT_NOTE_OFF;
                 g_pending_event.note_on.header.flags = 0;
                 g_pending_event.note_on.port_index = 0;
-                g_pending_event.note_on.key = 60; // Just picking 60, but ideally we'd loop or use a true ALL NOTES OFF
-                // In our plugin we can just send note off for 60 for testing, 
-                // but actually lets just loop all keys 0-127 and turn them off.
-                // For simplicity, the user can just use skred's envelope release.
+                g_pending_event.note_on.key = 60; 
                 g_pending_event.note_on.velocity = 0.0;
                 g_pending_event.pending = true;
             }
