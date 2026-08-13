@@ -16,8 +16,8 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(clap)
 
 # 2. Fetch SKRED API Archive
-# Using 0.56.9 as the expected next release version
-set(SKRED_VERSION "0.56.9")
+# Using 0.56.11 as the expected next release version
+set(SKRED_VERSION "0.56.11")
 
 # Change this if you are compiling on macOS/Windows
 set(SKRED_PLATFORM_ASSET "skred-${SKRED_VERSION}-maxed-linux-x86_64.tar.gz")
@@ -58,6 +58,15 @@ target_link_libraries(dump_params PRIVATE api m)
 target_include_directories(pulp-clap PRIVATE 
     ${clap_SOURCE_DIR}/include
     ${SKRED_ROOT}/include
+)
+
+# 7. Extract Documentation
+add_custom_command(
+    TARGET pulp-clap POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy
+    "${SKRED_ROOT}/include/skred/SKODE_DOCS.md"
+    "${CMAKE_BINARY_DIR}/SKODE_DOCS.md"
+    COMMENT "Extracting SKODE_DOCS.md to build directory..."
 )
 
 # We link the static libapi.a
