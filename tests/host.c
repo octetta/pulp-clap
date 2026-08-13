@@ -118,6 +118,23 @@ static void host_request_restart(const clap_host_t *host) {}
 static void host_request_process(const clap_host_t *host) {}
 static void host_request_callback(const clap_host_t *host) {}
 
+struct my_stream {
+    clap_istream_t stream;
+    const char *data;
+    int64_t pos;
+    int64_t len;
+};
+
+static int64_t stream_read(const struct clap_istream *stream, void *buffer, uint64_t size) {
+    struct my_stream *s = (struct my_stream *)stream;
+    int64_t avail = s->len - s->pos;
+    if (avail <= 0) return 0;
+    int64_t to_read = (size < avail) ? size : avail;
+    memcpy(buffer, s->data + s->pos, to_read);
+    s->pos += to_read;
+    return to_read;
+}
+
 static clap_host_t g_host = {
     .clap_version = CLAP_VERSION_INIT,
     .name = "PulpTestHost",
@@ -199,26 +216,11 @@ int main(int argc, char **argv) {
             }
         }
         
-        struct my_stream {
-            clap_istream_t stream;
-            const char *data;
-            int64_t pos;
-            int64_t len;
-        } patch_stream;
+        struct my_stream patch_stream;
         
         patch_stream.data = patch_to_load;
         patch_stream.pos = 0;
         patch_stream.len = strlen(patch_to_load);
-        
-        int64_t stream_read(const struct clap_istream *stream, void *buffer, uint64_t size) {
-            struct my_stream *s = (struct my_stream *)stream;
-            int64_t avail = s->len - s->pos;
-            if (avail <= 0) return 0;
-            int64_t to_read = (size < avail) ? size : avail;
-            memcpy(buffer, s->data + s->pos, to_read);
-            s->pos += to_read;
-            return to_read;
-        }
         
         patch_stream.stream.read = stream_read;
         state_ext->load(g_plugin, &patch_stream.stream);
