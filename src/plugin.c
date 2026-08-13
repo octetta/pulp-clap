@@ -22,6 +22,7 @@ typedef struct {
     clap_plugin_t plugin;
     const clap_host_t* host;
     float sample_rate;
+    char *script_state; // Stores the loaded Skode script
 } pulp_plugin_t;
 
 static bool pulp_init(const struct clap_plugin *plugin) {
@@ -31,6 +32,7 @@ static bool pulp_init(const struct clap_plugin *plugin) {
 
 static void pulp_destroy(const struct clap_plugin *plugin) {
     pulp_plugin_t *self = (pulp_plugin_t*)plugin->plugin_data;
+    if (self->script_state) free(self->script_state);
     free(self);
 }
 
@@ -118,9 +120,73 @@ static const clap_plugin_params_t s_pulp_params = {
     .flush = pulp_params_flush
 };
 
+// --- State Extension ---
+#include <clap/ext/state.h>
+
+static bool pulp_state_save(const clap_plugin_t *plugin, const clap_ostream_t *stream) {
+    pulp_plugin_t *self = (pulp_plugin_t*)plugin->plugin_data;
+    if (!self->script_state) return true;
+    
+    int64_t len = strlen(self->script_state);
+    int64_t written = 0;
+    while (written < len) {
+        int64_t r = stream->write(stream, self->script_state + written, len - written);
+        if (r < 0) return false;
+        written += r;
+    }
+    return true;
+}
+
+static bool pulp_state_load(const clap_plugin_t *plugin, const clap_istream_t *stream) {
+    pulp_plugin_t *self = (pulp_plugin_t*)plugin->plugin_data;
+    
+    // Read entire stream into a buffer
+    size_t capacity = 4096;
+    size_t size = 0;
+    char *buffer = malloc(capacity);
+    if (!buffer) return false;
+    
+    while (true) {
+        if (size >= capacity - 1) {
+            capacity *= 2;
+            char *new_buf = realloc(buffer, capacity);
+            if (!new_buf) {
+                free(buffer);
+                return false;
+            }
+            buffer = new_buf;
+        }
+        int64_t r = stream->read(stream, buffer + size, capacity - size - 1);
+        if (r == 0) break; // EOF
+        if (r < 0) {
+            free(buffer);
+            return false;
+        }
+        size += r;
+    }
+    
+    buffer[size] = '\0';
+    
+    if (self->script_state) free(self->script_state);
+    self->script_state = buffer;
+    
+    // Execute the loaded script into Skred!
+    skred_command(self->script_state);
+    
+    return true;
+}
+
+static const clap_plugin_state_t s_pulp_state = {
+    .save = pulp_state_save,
+    .load = pulp_state_load
+};
+
 static const void* pulp_get_extension(const struct clap_plugin *plugin, const char *id) {
     if (strcmp(id, CLAP_EXT_PARAMS) == 0) {
         return &s_pulp_params;
+    }
+    if (strcmp(id, CLAP_EXT_STATE) == 0) {
+        return &s_pulp_state;
     }
     return NULL;
 }
