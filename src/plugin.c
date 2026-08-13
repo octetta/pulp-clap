@@ -181,12 +181,40 @@ static const clap_plugin_state_t s_pulp_state = {
     .load = pulp_state_load
 };
 
+static uint32_t pulp_audio_ports_count(const clap_plugin_t *plugin, bool is_input) {
+    return 1; // 1 stereo input port, 1 stereo output port
+}
+
+static bool pulp_audio_ports_get(const clap_plugin_t *plugin,
+                                 uint32_t index,
+                                 bool is_input,
+                                 clap_audio_port_info_t *info) {
+    if (index != 0) return false;
+    
+    info->id = is_input ? 1 : 0;
+    strncpy(info->name, is_input ? "Input" : "Output", sizeof(info->name));
+    info->channel_count = 2; // Stereo
+    info->flags = CLAP_AUDIO_PORT_IS_MAIN;
+    info->port_type = CLAP_PORT_STEREO;
+    info->in_place_pair = CLAP_INVALID_ID;
+    
+    return true;
+}
+
+static const clap_plugin_audio_ports_t s_pulp_audio_ports = {
+    .count = pulp_audio_ports_count,
+    .get = pulp_audio_ports_get
+};
+
 static const void* pulp_get_extension(const struct clap_plugin *plugin, const char *id) {
     if (strcmp(id, CLAP_EXT_PARAMS) == 0) {
         return &s_pulp_params;
     }
     if (strcmp(id, CLAP_EXT_STATE) == 0) {
         return &s_pulp_state;
+    }
+    if (strcmp(id, CLAP_EXT_AUDIO_PORTS) == 0) {
+        return &s_pulp_audio_ports;
     }
     return NULL;
 }
@@ -231,7 +259,15 @@ static clap_process_status pulp_process(const struct clap_plugin *plugin,
     if (process->audio_outputs_count > 0 && process->audio_outputs[0].channel_count == 2) {
         float *out_l = process->audio_outputs[0].data32[0];
         float *out_r = process->audio_outputs[0].data32[1];
-        skred_process_stereo(out_l, out_r, process->frames_count);
+        
+        const float *in_l = NULL;
+        const float *in_r = NULL;
+        if (process->audio_inputs_count > 0 && process->audio_inputs[0].channel_count == 2) {
+            in_l = process->audio_inputs[0].data32[0];
+            in_r = process->audio_inputs[0].data32[1];
+        }
+        
+        skred_process_stereo_with_input(out_l, out_r, in_l, in_r, process->frames_count);
     }
     
     return CLAP_PROCESS_CONTINUE;
