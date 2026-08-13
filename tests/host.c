@@ -158,6 +158,38 @@ int main(int argc, char **argv) {
     }
 
     g_plugin->activate(g_plugin, config.sampleRate, 16, 4096);
+    
+    // Set up a default voice patch so it's not silent!
+    const clap_plugin_state_t *state_ext = (const clap_plugin_state_t *)g_plugin->get_extension(g_plugin, CLAP_EXT_STATE);
+    if (state_ext) {
+        const char *default_patch = "w=saw o1.w=saw a=0.01 d=0.1 s=0.8 r=0.5 f.f=0.5 f.r=0.1 v=0.5";
+        
+        struct my_stream {
+            clap_istream_t stream;
+            const char *data;
+            int64_t pos;
+            int64_t len;
+        } patch_stream;
+        
+        patch_stream.data = default_patch;
+        patch_stream.pos = 0;
+        patch_stream.len = strlen(default_patch);
+        
+        int64_t stream_read(const struct clap_istream *stream, void *buffer, uint64_t size) {
+            struct my_stream *s = (struct my_stream *)stream;
+            int64_t avail = s->len - s->pos;
+            if (avail <= 0) return 0;
+            int64_t to_read = (size < avail) ? size : avail;
+            memcpy(buffer, s->data + s->pos, to_read);
+            s->pos += to_read;
+            return to_read;
+        }
+        
+        patch_stream.stream.read = stream_read;
+        state_ext->load(g_plugin, &patch_stream.stream);
+        printf("Loaded default patch: %s\n", default_patch);
+    }
+
     g_plugin->start_processing(g_plugin);
     ma_device_start(&device);
 
