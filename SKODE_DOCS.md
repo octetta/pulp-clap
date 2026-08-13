@@ -1,96 +1,126 @@
 # Skred/Pulp Scripting Reference
 
-This document lists all available commands for `.skred` files loaded via CLAP plugin state.
+This document lists all available commands for `.skred` files loaded via CLAP plugin state, along with their C API mappings for developers.
 
 ## Category: Data
 
 ### `*=`
 
-**Summary**: variable-times-equal slot val0 val1
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: variable-times-equal slot val0 val1
 
 ---
 
 ### `/=`
 
-**Summary**: variable-divide-equal slot val0 val1
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: variable-divide-equal slot val0 val1
 
 ---
 
 ### `/D`
 
-**Summary**: resize-data count
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: resize-data count
 
 ---
 
 ### `/d`
 
-**Summary**: data-to-wave slot rate mode offset
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: data-to-wave slot rate mode offset
 
 ---
 
 ### `=`
 
-**Summary**: variable-set slot value
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: variable-set slot value
 
 ---
 
 ### `=d`
 
-**Summary**: assign a variable from an element of the d array =d var d-index
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: assign a variable from an element of the d array =d var d-index
 
 ---
 
 ### `?d`
 
-**Summary**: show-skode-data (summary)
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: show-skode-data (summary)
 
 ---
 
 ### `D`
 
-**Summary**: data-size
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: data-size
 
 ---
 
 ### `W*`
 
-**Summary**: get a wavetable parameter to a variable
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: get a wavetable parameter to a variable
 
 ---
 
 ### `a=`
 
-**Summary**: variable-plus-equal slot val0 val1
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: variable-plus-equal slot val0 val1
 
 ---
 
 ### `d*`
 
-**Summary**: show an element from d array
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: show an element from d array
 
 ---
 
 ### `d>r`
 
-**Summary**: data-to-rec
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: data-to-rec
 
 ---
 
 ### `r>d`
 
-**Summary**: recording-to-data channel
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: recording-to-data channel
 
 ---
 
 ### `s=`
 
-**Summary**: variable-sub-equal slot val0 val1
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: variable-sub-equal slot val0 val1
 
 ---
 
 ### `v*`
 
-**Summary**: get a voice parameter to a variable
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: get a voice parameter to a variable
 
 ---
 
@@ -98,49 +128,65 @@ This document lists all available commands for `.skred` files loaded via CLAP pl
 
 ### `/ce!`
 
-**Summary**: control-event responder remove/clear
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: control-event responder remove/clear
 
 ---
 
 ### `/ce?`
 
-**Summary**: control-event responder status
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: control-event responder status
 
 ---
 
 ### `/ceb`
 
-**Summary**: bind parser string to control event type key
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: bind parser string to control event type key
 
 ---
 
 ### `/cer`
 
-**Summary**: control-event responder bool
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: control-event responder bool
 
 ---
 
 ### `/cex`
 
-**Summary**: bind external string slot to control event type key
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: bind external string slot to control event type key
 
 ---
 
 ### `?ce`
 
-**Summary**: show control-plane event snapshot
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: show control-plane event snapshot
 
 ---
 
 ### `?ce!`
 
-**Summary**: clear outstanding control-plane events
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: clear outstanding control-plane events
 
 ---
 
 ### `ce`
 
-**Summary**: control-plane user event id [value0 [value1 [value2]]]
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: control-plane user event id [value0 [value1 [value2]]]
 
 ---
 
@@ -148,73 +194,97 @@ This document lists all available commands for `.skred` files loaded via CLAP pl
 
 ### `%cat`
 
-**Summary**: print a text file
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: print a text file
 
 ---
 
 ### `%cd`
 
-**Summary**: change directory
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: change directory
 
 ---
 
 ### `%ls`
 
-**Summary**: list directory [match-type [index|-1] ]
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: list directory [match-type [index|-1] ]
 
 ---
 
 ### `%pwd`
 
-**Summary**: show vfs working directory
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: show vfs working directory
 
 ---
 
 ### `%z`
 
-**Summary**: mount zip-or-directory asset root
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: mount zip-or-directory asset root
 
 ---
 
 ### `%zu`
 
-**Summary**: unmount zip asset root
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: unmount zip asset root
 
 ---
 
 ### `/l`
 
-**Summary**: skode-load num
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: skode-load num
 
 ---
 
 ### `/ls`
 
-**Summary**: skode-load-string filename
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: skode-load-string filename
 
 ---
 
 ### `/w`
 
-**Summary**: wave-load num wave channel
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: wave-load num wave channel
 
 ---
 
 ### `/ws`
 
-**Summary**: wave-load-string wave channel
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: wave-load-string wave channel
 
 ---
 
 ### `GS<`
 
-**Summary**: restore complete repl session zip using parser string filename
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: restore complete repl session zip using parser string filename
 
 ---
 
 ### `GS>`
 
-**Summary**: save complete repl session zip using parser string filename
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: save complete repl session zip using parser string filename
 
 ---
 
@@ -222,31 +292,41 @@ This document lists all available commands for `.skred` files loaded via CLAP pl
 
 ### `J`
 
-**Summary**: filter-mode selector [mode] [character]; if character omitted, keeps current. mode 1=LP, 2=HP, 3=BP, 4=Notch, 5=Allpass. character 0=clean, 1=driven, 2=screamer
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: filter-mode selector [mode] [character]; if character omitted, keeps current. mode 1=LP, 2=HP, 3=BP, 4=Notch, 5=Allpass. character 0=clean, 1=driven, 2=screamer
 
 ---
 
 ### `K`
 
-**Summary**: filter-cutoff freq
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: filter-cutoff freq
 
 ---
 
 ### `Q`
 
-**Summary**: filter resonance
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: filter resonance
 
 ---
 
 ### `fd`
 
-**Summary**: filter-adsr depth
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: filter-adsr depth
 
 ---
 
 ### `ft`
 
-**Summary**: filter-adsr A D S R
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: filter-adsr A D S R
 
 ---
 
@@ -254,67 +334,89 @@ This document lists all available commands for `.skred` files loaded via CLAP pl
 
 ### `/k`
 
-**Summary**: ksynth-load num (verbose)
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: ksynth-load num (verbose)
 
 ---
 
 ### `/ks`
 
-**Summary**: ksynth-load num (verbose)
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: ksynth-load num (verbose)
 
 ---
 
 ### `d>k`
 
-**Summary**: data-to-ksynth-variable
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: data-to-ksynth-variable
 
 ---
 
 ### `k!`
 
-**Summary**: run ksynth code in string buffer
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: run ksynth code in string buffer
 
 ---
 
 ### `k>d`
 
-**Summary**: k results to d?
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: k results to d?
 
 ---
 
 ### `k>w`
 
-**Summary**: load latest ksynth result into wave slot rate? mode? offset?
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: load latest ksynth result into wave slot rate? mode? offset?
 
 ---
 
 ### `k?`
 
-**Summary**: k show last results
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: k show last results
 
 ---
 
 ### `ks`
 
-**Summary**: run ksynth code in string buffer
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: run ksynth code in string buffer
 
 ---
 
 ### `kw`
 
-**Summary**: wait for last ksynth request [timeout-ms]
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: wait for last ksynth request [timeout-ms]
 
 ---
 
 ### `kw>`
 
-**Summary**: compatibility: copy latest ksynth result to data
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: compatibility: copy latest ksynth result to data
 
 ---
 
 ### `w>k`
 
-**Summary**: wavetable-to-ksynth-variable
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: wavetable-to-ksynth-variable
 
 ---
 
@@ -322,67 +424,89 @@ This document lists all available commands for `.skred` files loaded via CLAP pl
 
 ### `/m`
 
-**Summary**: remove-ands-macro [name]
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: remove-ands-macro [name]
 
 ---
 
 ### `/m!`
 
-**Summary**: clear-ands-macros
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: clear-ands-macros
 
 ---
 
 ### `<e`
 
-**Summary**: external-string-to-skode external-index
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: external-string-to-skode external-index
 
 ---
 
 ### `<s`
 
-**Summary**: parser-local string slot to parser string
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: parser-local string slot to parser string
 
 ---
 
 ### `?m`
 
-**Summary**: show-ands-macros
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: show-ands-macros
 
 ---
 
 ### `e!`
 
-**Summary**: execute-string num
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: execute-string num
 
 ---
 
 ### `e>`
 
-**Summary**: skode-string-to-external external-index
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: skode-string-to-external external-index
 
 ---
 
 ### `e?`
 
-**Summary**: show-execute-string [num]
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: show-execute-string [num]
 
 ---
 
 ### `s%`
 
-**Summary**: format parser string with numeric args
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: format parser string with numeric args
 
 ---
 
 ### `s>`
 
-**Summary**: parser string to parser-local string slot
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: parser string to parser-local string slot
 
 ---
 
 ### `s?`
 
-**Summary**: show parser-local string slot [index]
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: show parser-local string slot [index]
 
 ---
 
@@ -390,121 +514,161 @@ This document lists all available commands for `.skred` files loaded via CLAP pl
 
 ### `/m?`
 
-**Summary**: show MIDI ports, mask, routes, and binding counts
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: show MIDI ports, mask, routes, and binding counts
 
 ---
 
 ### `/mC`
 
-**Summary**: clear all MIDI note and bend routes
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: clear all MIDI note and bend routes
 
 ---
 
 ### `/mL`
 
-**Summary**: initialize MIDI and list input and output ports
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: initialize MIDI and list input and output ports
 
 ---
 
 ### `/mR`
 
-**Summary**: list MIDI note and bend routes
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: list MIDI note and bend routes
 
 ---
 
 ### `/mb`
 
-**Summary**: bind parser string Skode template to filtered MIDI event
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: bind parser string Skode template to filtered MIDI event
 
 ---
 
 ### `/mb?`
 
-**Summary**: list MIDI-to-Skode bindings
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: list MIDI-to-Skode bindings
 
 ---
 
 ### `/mbC`
 
-**Summary**: clear all MIDI-to-Skode bindings
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: clear all MIDI-to-Skode bindings
 
 ---
 
 ### `/mbd`
 
-**Summary**: delete filtered MIDI-to-Skode binding
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: delete filtered MIDI-to-Skode binding
 
 ---
 
 ### `/mi`
 
-**Summary**: open enumerated MIDI input port index
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: open enumerated MIDI input port index
 
 ---
 
 ### `/miV`
 
-**Summary**: create virtual MIDI input using parser string name
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: create virtual MIDI input using parser string name
 
 ---
 
 ### `/mic`
 
-**Summary**: close active MIDI input
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: close active MIDI input
 
 ---
 
 ### `/mo`
 
-**Summary**: open enumerated MIDI output port index
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: open enumerated MIDI output port index
 
 ---
 
 ### `/moV`
 
-**Summary**: create virtual MIDI output using parser string name
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: create virtual MIDI output using parser string name
 
 ---
 
 ### `/moc`
 
-**Summary**: close active MIDI output
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: close active MIDI output
 
 ---
 
 ### `/mp`
 
-**Summary**: route MIDI channel note and bend input to poly pool
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: route MIDI channel note and bend input to poly pool
 
 ---
 
 ### `/mpd`
 
-**Summary**: delete MIDI channel-to-pool route
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: delete MIDI channel-to-pool route
 
 ---
 
 ### `/mv`
 
-**Summary**: route MIDI channel note and bend input to voice
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: route MIDI channel note and bend input to voice
 
 ---
 
 ### `/mvd`
 
-**Summary**: delete MIDI channel-to-voice route
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: delete MIDI channel-to-voice route
 
 ---
 
 ### `MO`
 
-**Summary**: send one to three raw MIDI bytes
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: send one to three raw MIDI bytes
 
 ---
 
 ### `d>MO`
 
-**Summary**: send the data array as raw MIDI bytes
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: send the data array as raw MIDI bytes
 
 ---
 
@@ -512,19 +676,25 @@ This document lists all available commands for `.skred` files loaded via CLAP pl
 
 ### `?s`
 
-**Summary**: show-skode-string
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: show-skode-string
 
 ---
 
 ### `k`
 
-**Summary**: adsr-mode bool
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: adsr-mode bool
 
 ---
 
 ### `wt`
 
-**Summary**: [name] wave-text-set wave-number
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: [name] wave-text-set wave-number
 
 ---
 
@@ -532,145 +702,193 @@ This document lists all available commands for `.skred` files loaded via CLAP pl
 
 ### `A`
 
-**Summary**: AM voice depth
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: AM voice depth
 
 ---
 
 ### `C`
 
-**Summary**: PD-mod voice depth
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: PD-mod voice depth
 
 ---
 
 ### `DD`
 
-**Summary**: track-delay damping track [damping] [hp]; darkens/thins the feedback repeats
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: track-delay damping track [damping] [hp]; darkens/thins the feedback repeats
 
 ---
 
 ### `DF`
 
-**Summary**: track-delay freeze track [0|1]; holds the current loop, stops writing new input
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: track-delay freeze track [0|1]; holds the current loop, stops writing new input
 
 ---
 
 ### `DG`
 
-**Summary**: track-delay grit track [bits] [native]; bits=0 default(12), 1-16 explicit depth, native=1 bypasses quantization entirely
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: track-delay grit track [bits] [native]; bits=0 default(12), 1-16 explicit depth, native=1 bypasses quantization entirely
 
 ---
 
 ### `DL`
 
-**Summary**: track-delay params track coarse fine feedback mod-freq mod-depth level
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: track-delay params track coarse fine feedback mod-freq mod-depth level
 
 ---
 
 ### `DL?`
 
-**Summary**: show track delay params
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: show track delay params
 
 ---
 
 ### `DP`
 
-**Summary**: track-delay pingpong track [0|1]; cross-feeds L/R feedback
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: track-delay pingpong track [0|1]; cross-feeds L/R feedback
 
 ---
 
 ### `DS`
 
-**Summary**: track-delay tempo-sync track bpm division; 1.0=quarter, 0.5=eighth, 0.75=dotted-eighth
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: track-delay tempo-sync track bpm division; 1.0=quarter, 0.5=eighth, 0.75=dotted-eighth
 
 ---
 
 ### `DT`
 
-**Summary**: track-delay time-ms track ms; sets delay time directly in milliseconds
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: track-delay time-ms track ms; sets delay time directly in milliseconds
 
 ---
 
 ### `F`
 
-**Summary**: FM voice depth
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: FM voice depth
 
 ---
 
 ### `FB`
 
-**Summary**: FF2 operator feedback amount
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: FF2 operator feedback amount
 
 ---
 
 ### `FF`
 
-**Summary**: FM mode
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: FM mode
 
 ---
 
 ### `G`
 
-**Summary**: link-midi voice [voice]
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: link-midi voice [voice]
 
 ---
 
 ### `H`
 
-**Summary**: link-velo voice [voice [voice [voice]]]
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: link-velo voice [voice [voice [voice]]]
 
 ---
 
 ### `L`
 
-**Summary**: link-trigger-delay seconds
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: link-trigger-delay seconds
 
 ---
 
 ### `P`
 
-**Summary**: pan-mod voice depth
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: pan-mod voice depth
 
 ---
 
 ### `XM`
 
-**Summary**: ring modulation osc amount
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: ring modulation osc amount
 
 ---
 
 ### `c`
 
-**Summary**: phase-distortion algo distortion
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: phase-distortion algo distortion
 
 ---
 
 ### `cd`
 
-**Summary**: phase-distortion envelope depth
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: phase-distortion envelope depth
 
 ---
 
 ### `ct`
 
-**Summary**: phase-distortion ADSR A D S R
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: phase-distortion ADSR A D S R
 
 ---
 
 ### `ds`
 
-**Summary**: track-delay send amount; active only for routed, centered, unmodulated voices
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: track-delay send amount; active only for routed, centered, unmodulated voices
 
 ---
 
 ### `g`
 
-**Summary**: glissando speed
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: glissando speed
 
 ---
 
 ### `s`
 
-**Summary**: volume-smooth bool
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: volume-smooth bool
 
 ---
 
@@ -678,55 +896,73 @@ This document lists all available commands for `.skred` files loaded via CLAP pl
 
 ### `*R`
 
-**Summary**: return arguments as @0 through @9
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `ANDS_RETURN_MAX`
+- **Summary**: return arguments as @0 through @9
 
 ---
 
 ### `?R`
 
-**Summary**: show return registers without consuming them
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: show return registers without consuming them
 
 ---
 
 ### `clr`
 
-**Summary**: clear parser argument stack
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: clear parser argument stack
 
 ---
 
 ### `drop`
 
-**Summary**: drop first parser argument
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: drop first parser argument
 
 ---
 
 ### `dup`
 
-**Summary**: duplicate first parser argument
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: duplicate first parser argument
 
 ---
 
 ### `over`
 
-**Summary**: duplicate second parser argument to front
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: duplicate second parser argument to front
 
 ---
 
 ### `rot`
 
-**Summary**: rotate first three parser arguments left
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: rotate first three parser arguments left
 
 ---
 
 ### `swap`
 
-**Summary**: swap first two parser arguments
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: swap first two parser arguments
 
 ---
 
 ### `wait`
 
-**Summary**: blocking msec wait
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: blocking msec wait
 
 ---
 
@@ -734,67 +970,89 @@ This document lists all available commands for `.skred` files loaded via CLAP pl
 
 ### `/pg`
 
-**Summary**: define voice group group source width [root-offset]
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: define voice group group source width [root-offset]
 
 ---
 
 ### `/pg!`
 
-**Summary**: refresh free instances using voice group
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: refresh free instances using voice group
 
 ---
 
 ### `/pm`
 
-**Summary**: pool mode pool mode [priority [articulation]]
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: pool mode pool mode [priority [articulation]]
 
 ---
 
 ### `/pp`
 
-**Summary**: define pool pool group base count [steal-policy]
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: define pool pool group base count [steal-policy]
 
 ---
 
 ### `/pp!`
 
-**Summary**: refresh free instances in pool
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: refresh free instances in pool
 
 ---
 
 ### `/vg`
 
-**Summary**: voice dependency graph voice [format [depth]]
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: voice dependency graph voice [format [depth]]
 
 ---
 
 ### `?pg`
 
-**Summary**: show voice groups
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: show voice groups
 
 ---
 
 ### `?pp`
 
-**Summary**: show voice pools and allocations
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: show voice pools and allocations
 
 ---
 
 ### `pb`
 
-**Summary**: pool pitch bend pool key semitones [cents]
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: pool pitch bend pool key semitones [cents]
 
 ---
 
 ### `pn`
 
-**Summary**: pool note-on pool key note velocity [cents]
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: pool note-on pool key note velocity [cents]
 
 ---
 
 ### `pr`
 
-**Summary**: pool note release pool key [release-velocity]
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: pool note release pool key [release-velocity]
 
 ---
 
@@ -802,43 +1060,57 @@ This document lists all available commands for `.skred` files loaded via CLAP pl
 
 ### `/r`
 
-**Summary**: sample-to-wave slot mode channel
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: sample-to-wave slot mode channel
 
 ---
 
 ### `/r?`
 
-**Summary**: multitrack file recording status
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: multitrack file recording status
 
 ---
 
 ### `/rg`
 
-**Summary**: start multitrack file recording
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: start multitrack file recording
 
 ---
 
 ### `/rs`
 
-**Summary**: stop multitrack file recording
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: stop multitrack file recording
 
 ---
 
 ### `<r`
 
-**Summary**: record duration source voice
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: record duration source voice
 
 ---
 
 ### `>r`
 
-**Summary**: normalize recording to string-named WAV file
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: normalize recording to string-named WAV file
 
 ---
 
 ### `^r`
 
-**Summary**: record duration source voice ... markdown/html doesn't like <
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: record duration source voice ... markdown/html doesn't like <
 
 ---
 
@@ -846,25 +1118,33 @@ This document lists all available commands for `.skred` files loaded via CLAP pl
 
 ### `?r`
 
-**Summary**: show track routing
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: show track routing
 
 ---
 
 ### `r`
 
-**Summary**: route voice to track, 0=master only, 1..4=track/delay bus
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: route voice to track, 0=master only, 1..4=track/delay bus
 
 ---
 
 ### `rt`
 
-**Summary**: track-name track
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: track-name track
 
 ---
 
 ### `rv`
 
-**Summary**: track-volume track dB
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: track-volume track dB
 
 ---
 
@@ -872,127 +1152,169 @@ This document lists all available commands for `.skred` files loaded via CLAP pl
 
 ### `-restart`
 
-**Summary**: restart the audio engine [voices=v] [frames=f] [port=p]
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: restart the audio engine [voices=v] [frames=f] [port=p]
 
 ---
 
 ### `-upwave`
 
-**Summary**: stream wave data via START DATA CANCEL COMMIT
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: stream wave data via START DATA CANCEL COMMIT
 
 ---
 
 ### `-wave`
 
-**Summary**: dump wave slot as compressed base64
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: dump wave slot as compressed base64
 
 ---
 
 ### `/a?`
 
-**Summary**: show audio device and performance status
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: show audio device and performance status
 
 ---
 
 ### `/ai`
 
-**Summary**: select audio input index (-1 default, -2 off)
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: select audio input index (-1 default, -2 off)
 
 ---
 
 ### `/als`
 
-**Summary**: refresh and list audio input and output devices
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: refresh and list audio input and output devices
 
 ---
 
 ### `/ao`
 
-**Summary**: select audio output index (-1 default)
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: select audio output index (-1 default)
 
 ---
 
 ### `/f`
 
-**Summary**: flag-mode num
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: flag-mode num
 
 ---
 
 ### `/ff`
 
-**Summary**: foreign C function slot arg...
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: foreign C function slot arg...
 
 ---
 
 ### `/h`
 
-**Summary**: show command help
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: show command help
 
 ---
 
 ### `/m_`
 
-**Summary**: benchmark voice
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: benchmark voice
 
 ---
 
 ### `/md`
 
-**Summary**: midi-debug-mode bool
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: midi-debug-mode bool
 
 ---
 
 ### `/q`
 
-**Summary**: quit
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: quit
 
 ---
 
 ### `/s`
 
-**Summary**: system-show num
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: system-show num
 
 ---
 
 ### `/t`
 
-**Summary**: trace-mode num
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: trace-mode num
 
 ---
 
 ### `/th!`
 
-**Summary**: reset skred performance counters and peak load tracking
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: reset skred performance counters and peak load tracking
 
 ---
 
 ### `/th?`
 
-**Summary**: skred service/thread health
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: skred service/thread health
 
 ---
 
 ### `/v`
 
-**Summary**: verbose-mode num
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: verbose-mode num
 
 ---
 
 ### `I`
 
-**Summary**: log-event bool
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: log-event bool
 
 ---
 
 ### `log`
 
-**Summary**: log-enable bool
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: log-enable bool
 
 ---
 
 ### `udp`
 
-**Summary**: show-udp
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: show-udp
 
 ---
 
@@ -1000,19 +1322,25 @@ This document lists all available commands for `.skred` files loaded via CLAP pl
 
 ### `/s?`
 
-**Summary**: shared-memory scope status
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: shared-memory scope status
 
 ---
 
 ### `/sg`
 
-**Summary**: start shared-memory scope publication
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: start shared-memory scope publication
 
 ---
 
 ### `/ss`
 
-**Summary**: stop shared-memory scope publication
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: stop shared-memory scope publication
 
 ---
 
@@ -1020,175 +1348,233 @@ This document lists all available commands for `.skred` files loaded via CLAP pl
 
 ### `%`
 
-**Summary**: pattern-modulus num
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: pattern-modulus num
 
 ---
 
 ### `<x`
 
-**Summary**: (pattern) step-string-to-skode step-number
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: (pattern) step-string-to-skode step-number
 
 ---
 
 ### `>x`
 
-**Summary**: goto-step #
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: goto-step #
 
 ---
 
 ### `?o`
 
-**Summary**: show compiled opcode queue or pattern
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: show compiled opcode queue or pattern
 
 ---
 
 ### `?q`
 
-**Summary**: show scheduled opcode queue
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: show scheduled opcode queue
 
 ---
 
 ### `DO?`
 
-**Summary**: conditional-string-if-gt-zero number [tag]
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: conditional-string-if-gt-zero number [tag]
 
 ---
 
 ### `M`
 
-**Summary**: tempo bpm
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: tempo bpm
 
 ---
 
 ### `R`
 
-**Summary**: repeat-string count delay [tag]
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: repeat-string count delay [tag]
 
 ---
 
 ### `R!`
 
-**Summary**: remove-events tag
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: remove-events tag
 
 ---
 
 ### `R!!`
 
-**Summary**: remove all queued events
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: remove all queued events
 
 ---
 
 ### `RR`
 
-**Summary**: repeat-string-tempo count delay [tag]
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: repeat-string-tempo count delay [tag]
 
 ---
 
 ### `Y`
 
-**Summary**: clear-pattern which
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: clear-pattern which
 
 ---
 
 ### `Z`
 
-**Summary**: all-pattern-play-mode bool
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: all-pattern-play-mode bool
 
 ---
 
 ### `Z?`
 
-**Summary**: show all patterns
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: show all patterns
 
 ---
 
 ### `eR`
 
-**Summary**: repeat-external-macro macro count seconds [tag]
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: repeat-external-macro macro count seconds [tag]
 
 ---
 
 ### `eRR`
 
-**Summary**: repeat-external-macro-tempo macro count beats [tag]
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: repeat-external-macro-tempo macro count beats [tag]
 
 ---
 
 ### `x`
 
-**Summary**: set-step-string step
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: set-step-string step
 
 ---
 
 ### `xa`
 
-**Summary**: append step
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: append step
 
 ---
 
 ### `xg`
 
-**Summary**: goto-step #
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: goto-step #
 
 ---
 
 ### `y`
 
-**Summary**: select-pattern which
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: select-pattern which
 
 ---
 
 ### `yc`
 
-**Summary**: pattern control-plane event publication bool
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: pattern control-plane event publication bool
 
 ---
 
 ### `ym`
 
-**Summary**: pattern-mute 0/1
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: pattern-mute 0/1
 
 ---
 
 ### `ys?`
 
-**Summary**: pattern dump for skrepl grid state
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: pattern dump for skrepl grid state
 
 ---
 
 ### `yt`
 
-**Summary**: {note} pattern-text
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: {note} pattern-text
 
 ---
 
 ### `z`
 
-**Summary**: one-pattern-play-mode bool
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: one-pattern-play-mode bool
 
 ---
 
 ### `z?`
 
-**Summary**: one-pattern-play-mode bool
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: one-pattern-play-mode bool
 
 ---
 
 ### `z??`
 
-**Summary**: show all patterns
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: show all patterns
 
 ---
 
 ### `zg`
 
-**Summary**: goto-pattern-step step
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: goto-pattern-step step
 
 ---
 
 ### `zq`
 
-**Summary**: queue-pattern-start-stop mode
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: queue-pattern-start-stop mode
 
 ---
 
@@ -1196,67 +1582,89 @@ This document lists all available commands for `.skred` files loaded via CLAP pl
 
 ### `>`
 
-**Summary**: copy-voice dest-voice
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: copy-voice dest-voice
 
 ---
 
 ### `?`
 
-**Summary**: show-voice
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: show-voice
 
 ---
 
 ### `??`
 
-**Summary**: show-active-voices
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: show-active-voices
 
 ---
 
 ### `GS`
 
-**Summary**: show global synth status
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: show global synth status
 
 ---
 
 ### `N`
 
-**Summary**: detune-midi key cents
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: detune-midi key cents
 
 ---
 
 ### `S`
 
-**Summary**: voice-reset voice
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: voice-reset voice
 
 ---
 
 ### `T`
 
-**Summary**: trigger
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: trigger
 
 ---
 
 ### `V`
 
-**Summary**: main-volume loudness
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: main-volume loudness
 
 ---
 
 ### `\`
 
-**Summary**: verbose-show-voice
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: verbose-show-voice
 
 ---
 
 ### `___l`
 
-**Summary**: delayed velocity amount (doesn't propogate)
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: delayed velocity amount (doesn't propogate)
 
 ---
 
 ### `a`
 
-**Summary**: amp loudness
+- **C API Opcode**: `SKODE_OP_AMP`
+- **Arguments**: `1` to `1`
+- **Summary**: amp loudness
 
 `a` set voice loudness (amplitude) in dB
 
@@ -1264,91 +1672,121 @@ This document lists all available commands for `.skred` files loaded via CLAP pl
 
 ### `ab`
 
-**Summary**: amp bend (-1..1)
+- **C API Opcode**: `SKODE_OP_AMP_BEND`
+- **Arguments**: `1` to `1`
+- **Summary**: amp bend (-1..1)
 
 ---
 
 ### `abp`
 
-**Summary**: amp bend range (dB) [offset]
+- **C API Opcode**: `SKODE_OP_AMP_BEND_PARAM`
+- **Arguments**: `1` to `2`
+- **Summary**: amp bend range (dB) [offset]
 
 ---
 
 ### `f`
 
-**Summary**: freq hz
+- **C API Opcode**: `SKODE_OP_FREQ`
+- **Arguments**: `1` to `1`
+- **Summary**: freq hz
 
 ---
 
 ### `fb`
 
-**Summary**: freq bend (-1..1)
+- **C API Opcode**: `SKODE_OP_FREQ_BEND`
+- **Arguments**: `1` to `1`
+- **Summary**: freq bend (-1..1)
 
 ---
 
 ### `fbp`
 
-**Summary**: freq bend range (semitones) [offset]
+- **C API Opcode**: `SKODE_OP_FREQ_BEND_PARAM`
+- **Arguments**: `1` to `2`
+- **Summary**: freq bend range (semitones) [offset]
 
 ---
 
 ### `l`
 
-**Summary**: velocity amount
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: velocity amount
 
 ---
 
 ### `m`
 
-**Summary**: mute-audio bool
+- **C API Opcode**: `SKODE_OP_MUTE`
+- **Arguments**: `1` to `1`
+- **Summary**: mute-audio bool
 
 ---
 
 ### `n`
 
-**Summary**: midi-freq note-number (cents)
+- **C API Opcode**: `SKODE_OP_MIDI_NOTE`
+- **Arguments**: `1` to `2`
+- **Summary**: midi-freq note-number (cents)
 
 ---
 
 ### `p`
 
-**Summary**: pan value
+- **C API Opcode**: `SKODE_OP_PAN`
+- **Arguments**: `1` to `1`
+- **Summary**: pan value
 
 ---
 
 ### `t`
 
-**Summary**: adsr-set attack decay sustain release
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: adsr-set attack decay sustain release
 
 ---
 
 ### `v`
 
-**Summary**: voice-select voice
+- **C API Opcode**: `SKODE_OP_VOICE`
+- **Arguments**: `1` to `1`
+- **Summary**: voice-select voice
 
 ---
 
 ### `v?`
 
-**Summary**: show-voice
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: show-voice
 
 ---
 
 ### `v??`
 
-**Summary**: show-active-voices
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: show-active-voices
 
 ---
 
 ### `vc`
 
-**Summary**: voice control-plane event publication bool
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: voice control-plane event publication bool
 
 ---
 
 ### `vt`
 
-**Summary**: [name] voice-text-set
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: [name] voice-text-set
 
 ---
 
@@ -1356,127 +1794,169 @@ This document lists all available commands for `.skred` files loaded via CLAP pl
 
 ### `/`
 
-**Summary**: default-wave voice
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: default-wave voice
 
 ---
 
 ### `/wex`
 
-**Summary**: wave-expand wave
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: wave-expand wave
 
 ---
 
 ### `B`
 
-**Summary**: wave-loop bool
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: wave-loop bool
 
 ---
 
 ### `BC`
 
-**Summary**: bounded one-shot loop count
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: bounded one-shot loop count
 
 ---
 
 ### `VL`
 
-**Summary**: voice-loop-points start end; no args resets from wave
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: voice-loop-points start end; no args resets from wave
 
 ---
 
 ### `VS`
 
-**Summary**: voice-set-points start end; no args resets from wave
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: voice-set-points start end; no args resets from wave
 
 ---
 
 ### `VW`
 
-**Summary**: voice-wave-show [voice] [width height]
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: voice-wave-show [voice] [width height]
 
 ---
 
 ### `W`
 
-**Summary**: wave-show which-wave
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: wave-show which-wave
 
 ---
 
 ### `WL`
 
-**Summary**: wave-loop-points wave start end
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: wave-loop-points wave start end
 
 ---
 
 ### `b`
 
-**Summary**: wave-direction mode
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: wave-direction mode
 
 ---
 
 ### `h`
 
-**Summary**: sample-hold ratio [ratio] [mode]; if mode omitted, keeps current. ratio 0.0-1.0+, mode 0=hard, 1=smoothed, 2=jittered
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: sample-hold ratio [ratio] [mode]; if mode omitted, keeps current. ratio 0.0-1.0+, mode 0=hard, 1=smoothed, 2=jittered
 
 ---
 
 ### `q`
 
-**Summary**: bit-crush bit-depth [bits] [curve]; if curve omitted, keeps current. curve 0=linear, 1=companded, 2=dithered
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: bit-crush bit-depth [bits] [curve]; if curve omitted, keeps current. curve 0=linear, 1=companded, 2=dithered
 
 ---
 
 ### `w`
 
-**Summary**: wave-select which-wave interpolate? mode-override?
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: wave-select which-wave interpolate? mode-override?
 
 ---
 
 ### `w!`
 
-**Summary**: wave-lock
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: wave-lock
 
 ---
 
 ### `w*`
 
-**Summary**: wave-nudge-reset
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: wave-nudge-reset
 
 ---
 
 ### `w<`
 
-**Summary**: wave-nudge-len
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: wave-nudge-len
 
 ---
 
 ### `w<>`
 
-**Summary**: wave-auto-trim
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: wave-auto-trim
 
 ---
 
 ### `w>`
 
-**Summary**: wave-nudge-start
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: wave-nudge-start
 
 ---
 
 ### `w>d`
 
-**Summary**: wave-to-data
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: wave-to-data
 
 ---
 
 ### `w>r`
 
-**Summary**: wave-to-rec
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: wave-to-rec
 
 ---
 
 ### `w>w`
 
-**Summary**: write wavetable to string-named WAV file
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: write wavetable to string-named WAV file
 
 ---
 
@@ -1484,7 +1964,9 @@ This document lists all available commands for `.skred` files loaded via CLAP pl
 
 ### `WS`
 
-**Summary**: wave-show which-wave
+- **C API Opcode**: `None`
+- **Arguments**: `0` to `0`
+- **Summary**: wave-show which-wave
 
 ---
 
