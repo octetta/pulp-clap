@@ -13,7 +13,7 @@ static const clap_plugin_descriptor_t s_pulp_descriptor = {
     .url = "https://github.com/octetta/pulp",
     .manual_url = "",
     .support_url = "",
-    .version = "0.56.5",
+    .version = "0.1.0",
     .description = "Clever Audio Plugin wrapper for the Skred engine",
     .features = (const char*[]){CLAP_PLUGIN_FEATURE_INSTRUMENT, CLAP_PLUGIN_FEATURE_SYNTHESIZER, NULL}
 };
