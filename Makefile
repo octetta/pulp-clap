@@ -14,4 +14,4 @@ clean:
 rebuild: clean build
 
 test: build
-	gcc tests/host.c -o tests/host_test -I tests -I build/_deps/clap-src/include -ldl -lm -lpthread
+	gcc tests/host.c -o tests/host_test -I tests -I build/_deps/clap-src/include -ldl -lm -lpthread -z noexecstack
