@@ -43,23 +43,39 @@ static void data_callback(ma_device* pDevice, void* pOutput, const void* pInput,
     out_buffer.latency = 0;
     out_buffer.constant_mask = 0;
     
-    float *out_channels[2];
-    out_channels[0] = (float*)pOutput;
-    // For interleaved stereo from miniaudio, we'd need to de-interleave or just let the plugin write to it.
-    // Wait, CLAP expects non-interleaved arrays!
-    // We must provide our own non-interleaved buffers, then interleave them for miniaudio.
+    clap_audio_buffer_t in_buffer = {0};
+    in_buffer.channel_count = 2;
+    in_buffer.latency = 0;
+    in_buffer.constant_mask = 0;
+    
     float buf_l[4096];
     float buf_r[4096];
-    out_channels[0] = buf_l;
-    out_channels[1] = buf_r;
+    float in_buf_l[4096];
+    float in_buf_r[4096];
+    
+    float *out_channels[2] = { buf_l, buf_r };
     out_buffer.data32 = out_channels;
+    
+    float *in_channels[2] = { in_buf_l, in_buf_r };
+    in_buffer.data32 = in_channels;
+    
+    if (pInput) {
+        const float *in_interleaved = (const float*)pInput;
+        for (ma_uint32 i = 0; i < frameCount; i++) {
+            in_buf_l[i] = in_interleaved[i*2];
+            in_buf_r[i] = in_interleaved[i*2+1];
+        }
+    } else {
+        memset(in_buf_l, 0, sizeof(float) * frameCount);
+        memset(in_buf_r, 0, sizeof(float) * frameCount);
+    }
 
     clap_process_t process = {
         .steady_time = 0,
         .frames_count = frameCount,
         .transport = NULL,
-        .audio_inputs = NULL,
-        .audio_inputs_count = 0,
+        .audio_inputs = &in_buffer,
+        .audio_inputs_count = 1,
         .audio_outputs = &out_buffer,
         .audio_outputs_count = 1,
         .in_events = &in_events,
@@ -145,9 +161,11 @@ int main(int argc, char **argv) {
 
     g_plugin->init(g_plugin);
 
-    ma_device_config config = ma_device_config_init(ma_device_type_playback);
+    ma_device_config config = ma_device_config_init(ma_device_type_duplex);
     config.playback.format   = ma_format_f32;
     config.playback.channels = 2;
+    config.capture.format    = ma_format_f32;
+    config.capture.channels  = 2;
     config.sampleRate        = 44100;
     config.dataCallback      = data_callback;
 
