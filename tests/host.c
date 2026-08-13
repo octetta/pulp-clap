@@ -218,7 +218,7 @@ int main(int argc, char **argv) {
     printf("\n>>> Realtime CLAP Host Running! <<<\n");
     printf("Playing %s by %s\n\n", desc->name, desc->vendor);
     printf("Controls:\n");
-    printf("  [a] [w] [s] [e] [d] [f] [t] [g] [y] [h] [u] [j] - Play Notes\n");
+    printf("  [a] [w] [s] [e] [d] [f] [t] [g] [y] [h] [u] [j] [k] - Play Notes\n");
     printf("  [z] - Send ALL NOTES OFF\n");
     printf("  [q] - Quit\n\n");
 
@@ -243,6 +243,7 @@ int main(int argc, char **argv) {
                 case 'h': note = 69; break;
                 case 'u': note = 70; break;
                 case 'j': note = 71; break;
+                case 'k': note = 72; break;
             }
             
             if (note != -1) {
