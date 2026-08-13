@@ -16,8 +16,8 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(clap)
 
 # 2. Fetch SKRED API Archive
-# Using 0.56.8 as the expected next release version
-set(SKRED_VERSION "0.56.8")
+# Using 0.56.9 as the expected next release version
+set(SKRED_VERSION "0.56.9")
 
 # Change this if you are compiling on macOS/Windows
 set(SKRED_PLATFORM_ASSET "skred-${SKRED_VERSION}-maxed-linux-x86_64.tar.gz")
@@ -42,7 +42,18 @@ add_library(pulp-clap SHARED src/plugin.c)
 set_target_properties(pulp-clap PROPERTIES
     PREFIX ""
     SUFFIX ".clap"
+    LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
 )
+
+# 6. Add utility script for generating Opcode Chart
+add_executable(dump_params utils/dump_params.c)
+target_include_directories(dump_params PRIVATE
+    ${SKRED_ROOT}/include
+)
+target_link_directories(dump_params PRIVATE
+    ${SKRED_ROOT}/lib
+)
+target_link_libraries(dump_params PRIVATE api m)
 
 target_include_directories(pulp-clap PRIVATE 
     ${clap_SOURCE_DIR}/include
