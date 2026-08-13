@@ -14,5 +14,5 @@ clean:
 rebuild: clean build
 
 test: build
-	gcc tests/host.c -o tests/host_test -I build/_deps/clap-src/include -ldl
+	gcc tests/host.c -o tests/host_test -I tests -I build/_deps/clap-src/include -ldl -lm -lpthread
 	./tests/host_test build/pulp-clap.clap

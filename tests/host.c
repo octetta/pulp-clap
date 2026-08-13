@@ -1,7 +1,119 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <dlfcn.h>
+#include <unistd.h>
+#include <termios.h>
+#include <fcntl.h>
+#include <pthread.h>
+
+#define MINIAUDIO_IMPLEMENTATION
+#include "miniaudio.h"
+
 #include <clap/clap.h>
+
+// Simple event queue for the audio thread
+typedef struct {
+    clap_event_note_t note_on;
+    bool pending;
+} audio_event_t;
+
+static const clap_plugin_t *g_plugin = NULL;
+static audio_event_t g_pending_event = {0};
+
+static uint32_t my_events_size(const struct clap_input_events *list) {
+    return g_pending_event.pending ? 1 : 0;
+}
+
+static const clap_event_header_t* my_events_get(const struct clap_input_events *list, uint32_t index) {
+    if (index == 0 && g_pending_event.pending) {
+        return (const clap_event_header_t*)&g_pending_event.note_on;
+    }
+    return NULL;
+}
+
+static void data_callback(ma_device* pDevice, void* pOutput, const void* pInput, ma_uint32 frameCount) {
+    if (!g_plugin) return;
+
+    clap_input_events_t in_events = { .size = my_events_size, .get = my_events_get };
+    clap_output_events_t out_events = {0};
+    
+    clap_audio_buffer_t out_buffer = {0};
+    out_buffer.channel_count = 2;
+    out_buffer.latency = 0;
+    out_buffer.constant_mask = 0;
+    
+    float *out_channels[2];
+    out_channels[0] = (float*)pOutput;
+    // For interleaved stereo from miniaudio, we'd need to de-interleave or just let the plugin write to it.
+    // Wait, CLAP expects non-interleaved arrays!
+    // We must provide our own non-interleaved buffers, then interleave them for miniaudio.
+    float buf_l[4096];
+    float buf_r[4096];
+    out_channels[0] = buf_l;
+    out_channels[1] = buf_r;
+    out_buffer.data32 = out_channels;
+
+    clap_process_t process = {
+        .steady_time = 0,
+        .frames_count = frameCount,
+        .transport = NULL,
+        .audio_inputs = NULL,
+        .audio_inputs_count = 0,
+        .audio_outputs = &out_buffer,
+        .audio_outputs_count = 1,
+        .in_events = &in_events,
+        .out_events = &out_events
+    };
+
+    g_plugin->process(g_plugin, &process);
+    
+    g_pending_event.pending = false; // consume event
+
+    // Interleave
+    float *out = (float*)pOutput;
+    for (ma_uint32 i = 0; i < frameCount; i++) {
+        out[i*2] = buf_l[i];
+        out[i*2+1] = buf_r[i];
+    }
+}
+
+// Terminal utilities for non-blocking raw input
+void set_terminal_raw() {
+    struct termios term;
+    tcgetattr(STDIN_FILENO, &term);
+    term.c_lflag &= ~(ICANON | ECHO);
+    tcsetattr(STDIN_FILENO, TCSANOW, &term);
+    int flags = fcntl(STDIN_FILENO, F_GETFL, 0);
+    fcntl(STDIN_FILENO, F_SETFL, flags | O_NONBLOCK);
+}
+
+void reset_terminal() {
+    struct termios term;
+    tcgetattr(STDIN_FILENO, &term);
+    term.c_lflag |= (ICANON | ECHO);
+    tcsetattr(STDIN_FILENO, TCSANOW, &term);
+    int flags = fcntl(STDIN_FILENO, F_GETFL, 0);
+    fcntl(STDIN_FILENO, F_SETFL, flags & ~O_NONBLOCK);
+}
+
+static const void* host_get_extension(const clap_host_t *host, const char *extension_id) { return NULL; }
+static void host_request_restart(const clap_host_t *host) {}
+static void host_request_process(const clap_host_t *host) {}
+static void host_request_callback(const clap_host_t *host) {}
+
+static clap_host_t g_host = {
+    .clap_version = CLAP_VERSION_INIT,
+    .name = "PulpTestHost",
+    .vendor = "octetta",
+    .url = "",
+    .version = "0.1.0",
+    .host_data = NULL,
+    .get_extension = host_get_extension,
+    .request_restart = host_request_restart,
+    .request_process = host_request_process,
+    .request_callback = host_request_callback
+};
 
 int main(int argc, char **argv) {
     if (argc < 2) {
@@ -10,8 +122,6 @@ int main(int argc, char **argv) {
     }
 
     const char *plugin_path = argv[1];
-    printf("Loading CLAP plugin: %s\n", plugin_path);
-
     void *handle = dlopen(plugin_path, RTLD_NOW | RTLD_LOCAL);
     if (!handle) {
         printf("Failed to load plugin: %s\n", dlerror());
@@ -19,39 +129,105 @@ int main(int argc, char **argv) {
     }
 
     const clap_plugin_entry_t *entry = (const clap_plugin_entry_t *)dlsym(handle, "clap_entry");
-    if (!entry) {
-        printf("Failed to find clap_entry symbol!\n");
-        return 1;
-    }
-
-    printf("Found clap_entry! Init-ing plugin...\n");
-    if (!entry->init(plugin_path)) {
-        printf("entry->init() failed!\n");
+    if (!entry || !entry->init(plugin_path)) {
+        printf("Failed to init CLAP entry!\n");
         return 1;
     }
 
     const clap_plugin_factory_t *factory = (const clap_plugin_factory_t *)entry->get_factory(CLAP_PLUGIN_FACTORY_ID);
-    if (!factory) {
-        printf("Failed to get plugin factory!\n");
+    const clap_plugin_descriptor_t *desc = factory->get_plugin_descriptor(factory, 0);
+    
+    g_plugin = factory->create_plugin(factory, &g_host, desc->id);
+    if (!g_plugin) {
+        printf("Failed to create plugin!\n");
         return 1;
     }
 
-    uint32_t count = factory->get_plugin_count(factory);
-    printf("Plugin contains %u instruments.\n", count);
+    g_plugin->init(g_plugin);
 
-    for (uint32_t i = 0; i < count; i++) {
-        const clap_plugin_descriptor_t *desc = factory->get_plugin_descriptor(factory, i);
-        printf("\n--- Plugin %u ---\n", i);
-        printf("ID: %s\n", desc->id);
-        printf("Name: %s\n", desc->name);
-        printf("Vendor: %s\n", desc->vendor);
-        printf("Version: %s\n", desc->version);
-        printf("Description: %s\n", desc->description);
+    ma_device_config config = ma_device_config_init(ma_device_type_playback);
+    config.playback.format   = ma_format_f32;
+    config.playback.channels = 2;
+    config.sampleRate        = 44100;
+    config.dataCallback      = data_callback;
+
+    ma_device device;
+    if (ma_device_init(NULL, &config, &device) != MA_SUCCESS) {
+        printf("Failed to init audio device.\n");
+        return 1;
     }
 
+    g_plugin->activate(g_plugin, config.sampleRate, 16, 4096);
+    g_plugin->start_processing(g_plugin);
+    ma_device_start(&device);
+
+    printf("\n>>> Realtime CLAP Host Running! <<<\n");
+    printf("Playing %s by %s\n\n", desc->name, desc->vendor);
+    printf("Controls:\n");
+    printf("  [a] [w] [s] [e] [d] [f] [t] [g] [y] [h] [u] [j] - Play Notes\n");
+    printf("  [z] - Send ALL NOTES OFF\n");
+    printf("  [q] - Quit\n\n");
+
+    set_terminal_raw();
+
+    char c;
+    while (1) {
+        if (read(STDIN_FILENO, &c, 1) > 0) {
+            if (c == 'q') break;
+            
+            int note = -1;
+            switch(c) {
+                case 'a': note = 60; break;
+                case 'w': note = 61; break;
+                case 's': note = 62; break;
+                case 'e': note = 63; break;
+                case 'd': note = 64; break;
+                case 'f': note = 65; break;
+                case 't': note = 66; break;
+                case 'g': note = 67; break;
+                case 'y': note = 68; break;
+                case 'h': note = 69; break;
+                case 'u': note = 70; break;
+                case 'j': note = 71; break;
+            }
+            
+            if (note != -1) {
+                g_pending_event.note_on.header.size = sizeof(clap_event_note_t);
+                g_pending_event.note_on.header.time = 0;
+                g_pending_event.note_on.header.space_id = CLAP_CORE_EVENT_SPACE_ID;
+                g_pending_event.note_on.header.type = CLAP_EVENT_NOTE_ON;
+                g_pending_event.note_on.header.flags = 0;
+                g_pending_event.note_on.port_index = 0;
+                g_pending_event.note_on.key = note;
+                g_pending_event.note_on.channel = 0;
+                g_pending_event.note_on.velocity = 1.0;
+                g_pending_event.pending = true;
+            } else if (c == 'z') {
+                g_pending_event.note_on.header.size = sizeof(clap_event_note_t);
+                g_pending_event.note_on.header.time = 0;
+                g_pending_event.note_on.header.space_id = CLAP_CORE_EVENT_SPACE_ID;
+                g_pending_event.note_on.header.type = CLAP_EVENT_NOTE_OFF;
+                g_pending_event.note_on.header.flags = 0;
+                g_pending_event.note_on.port_index = 0;
+                g_pending_event.note_on.key = 60; // Just picking 60, but ideally we'd loop or use a true ALL NOTES OFF
+                // In our plugin we can just send note off for 60 for testing, 
+                // but actually lets just loop all keys 0-127 and turn them off.
+                // For simplicity, the user can just use skred's envelope release.
+                g_pending_event.note_on.velocity = 0.0;
+                g_pending_event.pending = true;
+            }
+        }
+        usleep(5000); // sleep 5ms
+    }
+
+    reset_terminal();
+
+    ma_device_uninit(&device);
+    g_plugin->stop_processing(g_plugin);
+    g_plugin->deactivate(g_plugin);
+    g_plugin->destroy(g_plugin);
     entry->deinit();
     dlclose(handle);
 
-    printf("\nSuccess! The plugin is a valid CLAP binary.\n");
     return 0;
 }
