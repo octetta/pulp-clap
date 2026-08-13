@@ -75,7 +75,7 @@ add_custom_command(
 )
 
 # We link the static libapi.a
-find_library(SKRED_LIB NAMES api PATHS ${SKRED_ROOT}/lib ${SKRED_ROOT}/lib64 NO_DEFAULT_PATH)
+find_library(SKRED_LIB NAMES libapi.a api PATHS ${SKRED_ROOT}/lib ${SKRED_ROOT}/lib64 NO_DEFAULT_PATH)
 
 if(NOT SKRED_LIB AND USE_LOCAL_PULP)
     message(FATAL_ERROR "Could not find libapi.a in local pulp repo. Did you run 'make -C ../pulp/parts dist-api'?")
