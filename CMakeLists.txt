@@ -16,8 +16,8 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(clap)
 
 # 2. Fetch SKRED API Archive
-# Using 0.56.6 as the expected next release version
-set(SKRED_VERSION "0.56.6")
+# Using 0.56.8 as the expected next release version
+set(SKRED_VERSION "0.56.8")
 
 # Change this if you are compiling on macOS/Windows
 set(SKRED_PLATFORM_ASSET "skred-${SKRED_VERSION}-maxed-linux-x86_64.tar.gz")
