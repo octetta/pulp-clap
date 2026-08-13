@@ -117,7 +117,7 @@ static clap_host_t g_host = {
 
 int main(int argc, char **argv) {
     if (argc < 2) {
-        printf("Usage: %s <path_to_plugin.clap>\n", argv[0]);
+        printf("Usage: %s <path_to_plugin.clap> [optional_skred_patch.txt]\n", argv[0]);
         return 1;
     }
 
@@ -162,7 +162,24 @@ int main(int argc, char **argv) {
     // Set up a default voice patch so it's not silent!
     const clap_plugin_state_t *state_ext = (const clap_plugin_state_t *)g_plugin->get_extension(g_plugin, CLAP_EXT_STATE);
     if (state_ext) {
-        const char *default_patch = "w=saw o1.w=saw a=0.01 d=0.1 s=0.8 r=0.5 f.f=0.5 f.r=0.1 v=0.5";
+        char *file_patch = NULL;
+        const char *patch_to_load = "w=saw o1.w=saw a=0.01 d=0.1 s=0.8 r=0.5 f.f=0.5 f.r=0.1 v=0.5";
+        
+        if (argc >= 3) {
+            FILE *f = fopen(argv[2], "r");
+            if (f) {
+                fseek(f, 0, SEEK_END);
+                long fsize = ftell(f);
+                fseek(f, 0, SEEK_SET);
+                file_patch = malloc(fsize + 1);
+                fread(file_patch, fsize, 1, f);
+                fclose(f);
+                file_patch[fsize] = '\0';
+                patch_to_load = file_patch;
+            } else {
+                printf("Failed to open patch file %s, using default.\n", argv[2]);
+            }
+        }
         
         struct my_stream {
             clap_istream_t stream;
@@ -171,9 +188,9 @@ int main(int argc, char **argv) {
             int64_t len;
         } patch_stream;
         
-        patch_stream.data = default_patch;
+        patch_stream.data = patch_to_load;
         patch_stream.pos = 0;
-        patch_stream.len = strlen(default_patch);
+        patch_stream.len = strlen(patch_to_load);
         
         int64_t stream_read(const struct clap_istream *stream, void *buffer, uint64_t size) {
             struct my_stream *s = (struct my_stream *)stream;
@@ -187,7 +204,12 @@ int main(int argc, char **argv) {
         
         patch_stream.stream.read = stream_read;
         state_ext->load(g_plugin, &patch_stream.stream);
-        printf("Loaded default patch: %s\n", default_patch);
+        if (file_patch) {
+            printf("Loaded patch from %s:\n%s\n", argv[2], patch_to_load);
+            free(file_patch);
+        } else {
+            printf("Loaded default patch: %s\n", patch_to_load);
+        }
     }
 
     g_plugin->start_processing(g_plugin);
