@@ -205,10 +205,17 @@ static clap_process_status pulp_process(const struct clap_plugin *plugin,
         if (ev->space_id == CLAP_CORE_EVENT_SPACE_ID) {
             if (ev->type == CLAP_EVENT_NOTE_ON) {
                 const clap_event_note_t *note = (const clap_event_note_t*)ev;
-                skred_poly_note(0, note->key, (float)note->key, note->velocity, 0.0f);
+                // Direct Mono routing to Voice 0
+                double val[1];
+                val[0] = note->key;
+                skred_execute_opcode(0, SKODE_OP_MIDI_NOTE, 1, val);
+                val[0] = note->velocity;
+                skred_execute_opcode(0, SKODE_OP_VELOCITY, 1, val);
             } else if (ev->type == CLAP_EVENT_NOTE_OFF) {
                 const clap_event_note_t *note = (const clap_event_note_t*)ev;
-                skred_poly_release(0, note->key, note->velocity);
+                double val[1];
+                val[0] = 0.0;
+                skred_execute_opcode(0, SKODE_OP_VELOCITY, 1, val);
             } else if (ev->type == CLAP_EVENT_PARAM_VALUE) {
                 const clap_event_param_value_t *param = (const clap_event_param_value_t*)ev;
                 
