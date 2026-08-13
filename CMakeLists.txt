@@ -1,6 +1,11 @@
 cmake_minimum_required(VERSION 3.14)
 project(pulp-clap LANGUAGES C CXX)
 
+# Suppress FetchContent timestamp warning (CMP0135)
+if(POLICY CMP0135)
+    cmake_policy(SET CMP0135 NEW)
+endif()
+
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
